@@ -47,6 +47,7 @@ versions with a version manager), run `./install.sh` again.
 | `SKIP guard: ledger unreadable` | `ops/ledger.py summary` failed | Run `python3 ops/ledger.py summary` to see the error |
 | `SKIP paused until …` | Earlier usage limit or failed run | See section 3. After a limit, wait it out |
 | `SKIP daily cap` | `MAX_AI_RUNS_PER_DAY` used up (failed runs count too) | Wait for tomorrow, or raise the cap if your plan has headroom |
+| `SKIP invalid state/runs_…` or `SKIP cannot write state/runs_…` | Today's run counter is damaged or cannot be saved (check disk space and ownership) | Fix the cause, then write the number of runs already used into that file |
 | `SKIP test invocation` | `AGENT_PROMPT` is set without `state/allow_test` | Expected for stray test calls; see the command `install.sh` prints |
 
 ## 3. The session started but did not do the job

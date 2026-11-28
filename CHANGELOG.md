@@ -1,6 +1,9 @@
 # Changelog
 
 ## 2026-11-28
+- Fix: an empty or non-numeric run counter (`state/runs_<date>`) let a session start despite the daily cap (an empty
+  one also restarted the count), and so did a counter that could not be written. The launcher now skips the run and
+  logs why. New selftest check.
 - Fix: a pause length such as `5h`, a word or an empty value in `ops/config.env` left no pause after a usage-limit
   message or error, so the next cron run tried again; a non-numeric or empty `MAX_AI_RUNS_PER_DAY` disabled the daily
   cap. Such values now skip the run and log which setting to fix. Selftest cases added.

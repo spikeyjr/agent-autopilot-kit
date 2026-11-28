@@ -9,9 +9,12 @@ if [ -n "${AGENT_PROMPT:-}" ] && [ ! -f state/allow_test ]; then echo "$(ts) SKI
 reason=$(ops/guard.sh) || { echo "$(ts) SKIP guard: $reason" >>$LOG; exit 0; }
 if [ -f state/pause_until ] && [ "$(date +%s)" -lt "$(cat state/pause_until)" ]; then
   echo "$(ts) SKIP paused until $(date -d @$(cat state/pause_until) -Is)" >>$LOG; exit 0; fi
-cnt_file=state/runs_$(date +%F); n=$(cat $cnt_file 2>/dev/null || echo 0)
+cnt_file=state/runs_$(date +%F); n=0
+[ -e $cnt_file ] && n=$(cat $cnt_file 2>/dev/null)
+# fail closed: a run that cannot be counted must not start
+[[ "$n" =~ ^(0|[1-9][0-9]*)$ ]] || { echo "$(ts) SKIP invalid $cnt_file (expected a whole number)" >>$LOG; exit 0; }
 [ "$n" -ge "$MAX_AI_RUNS_PER_DAY" ] && { echo "$(ts) SKIP daily cap $n/$MAX_AI_RUNS_PER_DAY" >>$LOG; exit 0; }
-echo $((n+1)) > $cnt_file
+echo $((n+1)) > $cnt_file || { echo "$(ts) SKIP cannot write $cnt_file" >>$LOG; exit 0; }
 # Never let a stray API key turn this into paid API usage: force subscription (OAuth) auth.
 unset ANTHROPIC_API_KEY ANTHROPIC_AUTH_TOKEN CLAUDECODE CLAUDE_CODE_ENTRYPOINT
 DEFAULT_PROMPT="Read AGENTS.md and follow its session protocol exactly. Work the top items of TASKS.md, keep context small, update the state files, then stop."

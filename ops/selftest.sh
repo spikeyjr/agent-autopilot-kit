@@ -53,6 +53,17 @@ for v in "" "tomorrow 5pm" "2099-01-01"; do
 done
 rm -f "$T/state/pause_until" "$T/state/runs_$(date +%F)"
 [ $bad = 0 ] && { echo "PASS unreadable pause file holds the agent"; pass=$((pass+1)); } || { echo "FAIL unreadable pause file"; fail=$((fail+1)); }
+# a run counter that cannot be read or written must hold the agent, not reset the daily cap
+bad=0; echo ok > "$T/mode"; c="$T/state/runs_$(date +%F)"
+for v in "" "two" "08"; do
+  echo "$v" > "$c"; run
+  grep -q "SKIP invalid state/runs_" "$L" && ! grep -q "START session" "$L" && [ "$(cat "$c")" = "$v" ] || { echo "  ran or wrong log for '$v': $(tail -1 "$L")"; bad=1; }
+  : > "$L"
+done
+rm -f "$c"; ln -s "$T/missing/runs" "$c"; run 2>/dev/null
+grep -q "SKIP cannot write state/runs_" "$L" && ! grep -q "START session" "$L" || { echo "  unwritable counter: $(tail -1 "$L")"; bad=1; }
+: > "$L"; rm -f "$c"
+[ $bad = 0 ] && { echo "PASS unusable run counter holds the agent"; pass=$((pass+1)); } || { echo "FAIL run counter"; fail=$((fail+1)); }
 sed -i 's/^MISSION_END=.*/MISSION_END=2000-01-01/' "$T/ops/config.env"; run; chk "30-day deadline stop" "mission ended"
 python3 "$T/ops/ops_tick.py" && grep -q '"may_run": false' "$T/state/status.json" && { echo "PASS ops tick (no AI) reports stop"; pass=$((pass+1)); } || { echo "FAIL ops tick"; fail=$((fail+1)); }
 mkdir -p "$T/ops/hooks"; rm -f "$T/state/status.json"
