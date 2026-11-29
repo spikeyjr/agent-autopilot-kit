@@ -106,6 +106,10 @@ Everything above works on its own. If you want a head start, the
 and operations guide (billing sources, schedule sizing per plan, troubleshooting) plus ready-to-edit
 AGENTS.md / TASKS.md templates. Buying it is how this project is funded.
 
+Also: a free [cron-preflight skill](https://spikeyjr.gumroad.com/l/claude-code-cron-preflight) that audits a
+scheduled `claude -p` job for these pitfalls, and a $9 pack of
+[headless ops skills](https://spikeyjr.gumroad.com/l/claude-code-headless-skills).
+
 ## License
 
 MIT
