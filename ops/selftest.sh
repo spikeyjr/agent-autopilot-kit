@@ -83,4 +83,14 @@ flock "$T/state/agent.lock" sleep 2 & sleep 1; b=$("$T/ops/status.sh"); wait
 if [ "$before" = "$after" ] && grep -q "stop file: *none" <<<"$a" && grep -q "pause: *until" <<<"$a" && grep -q "runs today: *2/4" <<<"$a" && grep -q "session: *not running" <<<"$a" \
    && grep -q "stop file: *PRESENT" <<<"$b" && grep -q "pause: *none" <<<"$b" && grep -q "session: *running" <<<"$b"; then
   echo "PASS status reports blockers without changing state"; pass=$((pass+1)); else echo "FAIL status"; printf '%s\n---\n%s\n' "$a" "$b"; fail=$((fail+1)); fi
+# example hook: counts only yesterday's launcher lines and writes the report once
+rm -f "$T"/ops/hooks/*.py; cp "$SRC/examples/daily_summary.py" "$T/ops/hooks/"
+y=$(date -d yesterday +%F); R="$T/logs/daily/$y.md"
+{ echo "2000-01-01T00:00:00+00:00 ERROR rc=9 old line"
+  for e in "START session 1/4 model=x" "DONE rc=0 turns=7 cost_equiv=0 err=false" "START session 2/4 model=x" "LIMIT detected -> paused 18000s (no retry)" \
+           "SKIP paused until ${y}T15:00:00+00:00" "SKIP paused until ${y}T20:00:00+00:00"; do echo "${y}T03:17:00+00:00 $e"; done; } > "$L"
+python3 -I "$T/ops/hooks/daily_summary.py" >/dev/null && cp "$R" "$T/first.md" && : > "$L" && python3 -I "$T/ops/hooks/daily_summary.py" && cmp -s "$R" "$T/first.md" \
+  && grep -qx -- "- sessions started: 2" "$R" && grep -qx -- "- finished OK: 1 (turns used: 7)" "$R" && grep -qx -- "- usage-limit pauses: 1" "$R" \
+  && grep -qx -- "- errors: 0" "$R" && grep -qx -- "  - 2x paused until N" "$R" \
+  && { echo "PASS example daily summary hook"; pass=$((pass+1)); } || { echo "FAIL daily summary hook"; cat "$R" 2>/dev/null; fail=$((fail+1)); }
 echo "selftest: $pass passed, $fail failed"; [ $fail -eq 0 ]

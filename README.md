@@ -79,7 +79,17 @@ ops/ledger.py          SQLite actions/revenue/expense ledger
 ops/selftest.sh        safeguard tests with stub claude
 ops/status.sh          one-screen "why isn't it running?" summary
 ops/agent_settings.json permissions for scheduled sessions
+examples/daily_summary.py optional no-AI hook: yesterday's runs in logs/daily/
 ```
+
+## Example hook: daily summary (no AI)
+
+```bash
+mkdir -p ops/hooks && cp examples/daily_summary.py ops/hooks/
+```
+
+At the first ops tick of each day it writes `logs/daily/<yesterday>.md`: sessions started, finished (with turns
+used), usage-limit pauses, errors, skips grouped by reason, and the ledger totals. It reads only local files.
 
 ## Operating
 

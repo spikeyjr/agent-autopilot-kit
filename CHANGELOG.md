@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-29
+- New: `examples/daily_summary.py`, an optional hook that writes yesterday's scheduled runs (started, finished, turns,
+  limit pauses, errors, skip reasons, ledger totals) to `logs/daily/` without using AI. New selftest check.
+
 ## 2026-11-28
 - Fix: an empty or non-numeric run counter (`state/runs_<date>`) let a session start despite the daily cap (an empty
   one also restarted the count), and so did a counter that could not be written. The launcher now skips the run and
