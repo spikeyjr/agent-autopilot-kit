@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-11-30
+- New: the `cron-preflight` skill, installable as a Claude Code plugin from this repo (`headless-ops` marketplace).
+
 ## 2026-11-29
 - New: `examples/daily_summary.py`, an optional hook that writes yesterday's scheduled runs (started, finished, turns,
   limit pauses, errors, skip reasons, ledger totals) to `logs/daily/` without using AI. New selftest check.

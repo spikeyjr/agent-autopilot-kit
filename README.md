@@ -11,6 +11,21 @@ resumable background worker on Linux. Needs `python3`, `flock`, `timeout`, cron 
 Background and rationale: [How to run Claude Code on cron without surprise bills or burned limits](docs/run-claude-code-on-cron.md).
 Job not firing? [Claude Code cron troubleshooting](docs/cron-troubleshooting.md).
 
+## Free skill: cron-preflight
+
+Already have your own cron job? This Claude Code skill audits it without editing anything: stray API keys, missing
+locks, turn and time caps, PATH, working directory, permissions, logging, usage-limit handling, schedule frequency
+and reboot behavior. It reports each check as PASS / FAIL / N/A with a suggested fix. Inside Claude Code:
+
+```text
+/plugin marketplace add spikeyjr/agent-autopilot-kit
+/plugin install cron-preflight@headless-ops
+```
+
+Or copy [the SKILL.md](plugins/cron-preflight/skills/cron-preflight/SKILL.md) to
+`~/.claude/skills/cron-preflight/SKILL.md`. Then ask Claude to "run cron-preflight on my crontab". Running it is a
+normal Claude session, so it counts against your usage like any other. It is a model-driven checklist, not a guarantee.
+
 ## Safeguards
 
 | Safeguard | How |
@@ -106,9 +121,9 @@ Everything above works on its own. If you want a head start, the
 and operations guide (billing sources, schedule sizing per plan, troubleshooting) plus ready-to-edit
 AGENTS.md / TASKS.md templates. Buying it is how this project is funded.
 
-Also: a free [cron-preflight skill](https://spikeyjr.gumroad.com/l/claude-code-cron-preflight) that audits a
-scheduled `claude -p` job for these pitfalls, and a $9 pack of
-[headless ops skills](https://spikeyjr.gumroad.com/l/claude-code-headless-skills).
+Also: a $9 pack of [headless ops skills](https://spikeyjr.gumroad.com/l/claude-code-headless-skills) (cron-preflight
+plus five more). The free skill above is also available as a
+[Gumroad download](https://spikeyjr.gumroad.com/l/claude-code-cron-preflight).
 
 ## License
 

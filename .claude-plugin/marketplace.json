@@ -1,0 +1,12 @@
+{
+  "name": "headless-ops",
+  "owner": { "name": "spikeyjr" },
+  "metadata": { "description": "Skills for running Claude Code unattended (cron, headless sessions). Unofficial." },
+  "plugins": [
+    {
+      "name": "cron-preflight",
+      "source": "./plugins/cron-preflight",
+      "description": "Read-only audit of a scheduled claude -p job: API key billing, overlap, turn caps, PATH, permissions, limit handling."
+    }
+  ]
+}

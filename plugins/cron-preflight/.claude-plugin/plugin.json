@@ -1,0 +1,8 @@
+{
+  "name": "cron-preflight",
+  "version": "1.0.0",
+  "description": "Read-only audit of a scheduled claude -p job: API key billing, overlap, turn caps, PATH, permissions, limit handling.",
+  "author": { "name": "spikeyjr" },
+  "license": "MIT",
+  "keywords": ["cron", "headless", "automation", "claude-code", "audit"]
+}
