@@ -1,0 +1,8 @@
+{
+  "name": "hook-timeout-guard",
+  "version": "1.0.0",
+  "description": "Find and patch uncaught subprocess timeouts in scripts that run several hooks, so one slow child cannot stop the rest.",
+  "author": { "name": "spikeyjr" },
+  "license": "MIT",
+  "keywords": ["cron", "hooks", "subprocess", "timeout", "claude-code"]
+}
