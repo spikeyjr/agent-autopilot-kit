@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-02
+- New: the `hook-timeout-guard` skill, a second free plugin in the `headless-ops` marketplace.
+
 ## 2026-11-30
 - New: the `cron-preflight` skill, installable as a Claude Code plugin from this repo (`headless-ops` marketplace).
 

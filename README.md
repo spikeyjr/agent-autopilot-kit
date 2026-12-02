@@ -26,6 +26,13 @@ Or copy [the SKILL.md](plugins/cron-preflight/skills/cron-preflight/SKILL.md) to
 `~/.claude/skills/cron-preflight/SKILL.md`. Then ask Claude to "run cron-preflight on my crontab". Running it is a
 normal Claude session, so it counts against your usage like any other. It is a model-driven checklist, not a guarantee.
 
+## Free skill: hook-timeout-guard
+
+Runs several hooks from one script? One hung child can raise an uncaught `TimeoutExpired` and silently skip every hook
+after it. This skill finds those call sites, patches each one minimally, and verifies the fix with a slow test hook.
+It edits code, so review the diff. Install with `/plugin install hook-timeout-guard@headless-ops` (same marketplace as
+above) or copy [its SKILL.md](plugins/hook-timeout-guard/skills/hook-timeout-guard/SKILL.md).
+
 ## Safeguards
 
 | Safeguard | How |
